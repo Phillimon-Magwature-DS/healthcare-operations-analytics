@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inventory count planner</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f3ed;color:#162f31;font:17px/1.5 system-ui,sans-serif}main{max-width:800px;margin:6vh auto;padding:24px}header{border-top:6px solid #09675c}h1{font:normal clamp(36px,7vw,64px)/1.03 Georgia,serif;letter-spacing:-.04em;margin:24px 0 10px}h2{font-size:22px}label,select{font:inherit}select{padding:6px;background:white;color:inherit;border:1px solid #667875;border-radius:4px}section{background:white;border:1px solid #ced6d2;padding:20px;margin-top:24px}article{margin:22px 0}.row{display:flex;justify-content:space-between;gap:12px}.track{height:14px;background:#e6edeb;margin:6px 0}.fill{height:100%;background:#517887}article:first-child .fill{background:#087563}small,footer{color:#445d60}footer{margin-top:18px}
+</style>
+<main><header><p>Hospital supplies · Simulated audit study</p><h1>Which items should we count first?</h1></header>
+<p>Compare three ways to allocate the same weekly audit capacity across 100 supply items.</p>
+<label for="budget">Items counted per week </label><select id="budget"><option>10</option><option selected>20</option><option>30</option><option>40</option></select>
+<section aria-live="polite"><h2>Share of discrepancy value found</h2><div id="bars"></div><p id="result"></p></section>
+<footer>Weeks 27–52 of a simulated year. Discrepancy value is the absolute difference between recorded and counted units, valued at unit cost. Findings include overages and shortages. Each bar uses a 0–100% scale.</footer></main>
+<script>
+const data = [{"budget": 10, "policy": "Historical gap", "found_usd": 23100.62, "total_usd": 66987.35, "capture_pct": 34.49}, {"budget": 10, "policy": "Stock value", "found_usd": 16215.29, "total_usd": 66987.35, "capture_pct": 24.21}, {"budget": 10, "policy": "Rotation", "found_usd": 5597.7, "total_usd": 66987.35, "capture_pct": 8.36}, {"budget": 20, "policy": "Historical gap", "found_usd": 32796.17, "total_usd": 66987.35, "capture_pct": 48.96}, {"budget": 20, "policy": "Stock value", "found_usd": 24013.87, "total_usd": 66987.35, "capture_pct": 35.85}, {"budget": 20, "policy": "Rotation", "found_usd": 14675.78, "total_usd": 66987.35, "capture_pct": 21.91}, {"budget": 30, "policy": "Historical gap", "found_usd": 46594.0, "total_usd": 66987.35, "capture_pct": 69.56}, {"budget": 30, "policy": "Stock value", "found_usd": 32436.85, "total_usd": 66987.35, "capture_pct": 48.42}, {"budget": 30, "policy": "Rotation", "found_usd": 19052.6, "total_usd": 66987.35, "capture_pct": 28.44}, {"budget": 40, "policy": "Historical gap", "found_usd": 52000.37, "total_usd": 66987.35, "capture_pct": 77.63}, {"budget": 40, "policy": "Stock value", "found_usd": 39234.91, "total_usd": 66987.35, "capture_pct": 58.57}, {"budget": 40, "policy": "Rotation", "found_usd": 31180.08, "total_usd": 66987.35, "capture_pct": 46.55}];
+const budget = document.querySelector('#budget');
+const usd = new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'});
+function draw(){
+  const rows=data.filter(r=>r.budget===Number(budget.value));
+  document.querySelector('#bars').innerHTML=rows.map(r=>`<article><div class="row"><strong>${r.policy}</strong><b>${r.capture_pct.toFixed(1)}%</b></div><div class="track"><div class="fill" style="width:${r.capture_pct}%"></div></div><small>${usd.format(r.found_usd)} found across 26 weeks</small></article>`).join('');
+  document.querySelector('#result').textContent='All 100 items together accounted for '+usd.format(rows[0].total_usd)+' in absolute discrepancies during the evaluation period.';
+}
+budget.addEventListener('change',draw);draw();
+</script></html>
