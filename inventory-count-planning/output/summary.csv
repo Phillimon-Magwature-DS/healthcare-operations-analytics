@@ -1,0 +1,13 @@
+budget,policy,found_usd,total_usd,capture_pct
+10,Historical gap,23100.62,66987.35,34.49
+10,Stock value,16215.29,66987.35,24.21
+10,Rotation,5597.7,66987.35,8.36
+20,Historical gap,32796.17,66987.35,48.96
+20,Stock value,24013.87,66987.35,35.85
+20,Rotation,14675.78,66987.35,21.91
+30,Historical gap,46594.0,66987.35,69.56
+30,Stock value,32436.85,66987.35,48.42
+30,Rotation,19052.6,66987.35,28.44
+40,Historical gap,52000.37,66987.35,77.63
+40,Stock value,39234.91,66987.35,58.57
+40,Rotation,31180.08,66987.35,46.55
