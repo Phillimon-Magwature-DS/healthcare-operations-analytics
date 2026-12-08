@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inventory count planner</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f3ed;color:#162f31;font:17px/1.5 system-ui,sans-serif}main{max-width:800px;margin:6vh auto;padding:24px}header{border-top:6px solid #09675c}h1{font:normal clamp(36px,7vw,64px)/1.03 Georgia,serif;letter-spacing:-.04em;margin:24px 0 10px}h2{font-size:22px}label,select{font:inherit}select{padding:6px;background:white;color:inherit;border:1px solid #667875;border-radius:4px}section{background:white;border:1px solid #ced6d2;padding:20px;margin-top:24px}article{margin:22px 0}.row{display:flex;justify-content:space-between;gap:12px}.track{height:14px;background:#e6edeb;margin:6px 0}.fill{height:100%;background:#517887}article:first-child .fill{background:#087563}small,footer{color:#445d60}footer{margin-top:18px}
+</style>
+<main><header><p>Hospital supplies · Simulated audit study</p><h1>Which items should we count first?</h1></header>
+<p>Compare three ways to allocate the same weekly audit capacity across 100 supply items.</p>
+<label for="budget">Items counted per week </label><select id="budget"><option>10</option><option selected>20</option><option>30</option><option>40</option></select>
+<section aria-live="polite"><h2>Share of discrepancy value found</h2><div id="bars"></div><p id="result"></p></section>
+<footer>Weeks 27–52 of a simulated year. Discrepancy value is the absolute difference between recorded and counted units, valued at unit cost. Findings include overages and shortages. Each bar uses a 0–100% scale.</footer></main>
+<script>
+const data = __RESULTS__;
+const budget = document.querySelector('#budget');
+const usd = new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'});
+function draw(){
+  const rows=data.filter(r=>r.budget===Number(budget.value));
+  document.querySelector('#bars').innerHTML=rows.map(r=>`<article><div class="row"><strong>${r.policy}</strong><b>${r.capture_pct.toFixed(1)}%</b></div><div class="track"><div class="fill" style="width:${r.capture_pct}%"></div></div><small>${usd.format(r.found_usd)} found across 26 weeks</small></article>`).join('');
+  document.querySelector('#result').textContent='All 100 items together accounted for '+usd.format(rows[0].total_usd)+' in absolute discrepancies during the evaluation period.';
+}
+budget.addEventListener('change',draw);draw();
+</script></html>
